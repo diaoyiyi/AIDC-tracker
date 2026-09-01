@@ -1,6 +1,6 @@
 // ============================================================
 // 美国 AIDC 追踪数据库
-// 采集日期：2026-08-17
+// 采集日期：2026-09-01
 // 核对规则：
 //  - verified      两个及以上独立来源一致，或有一级来源（官方公告/SEC/政府文件）
 //  - single-source 仅单一来源
@@ -98,10 +98,13 @@ export const projects: Project[] = [
     financingDetail: 'Stargate 为独立合资实体，OpenAI 承担运营责任、SoftBank 承担财务责任；初始股权出资方含 SoftBank、OpenAI、Oracle、MGX，并叠加项目层面债务融资。Oracle 另与 OpenAI 签署约 $300B / 5 年算力合同（2027 起）。NVIDIA 另承诺最高 $100B 投资 OpenAI 绑定芯片采购。',
     financingBreakdown: {
       equityUSD: 52_000_000_000,
-      note: 'JV 级初始股权合计约 $52B：SoftBank 约 $19B（40%）、OpenAI 约 $19B（40%）、Oracle 约 $7B、MGX 约 $7B；其余资金为 LP 出资 + 项目层面债务，未披露精确拆分。注意：此为 Stargate 合资公司层面口径，非 Abilene 站点专属。',
+      debtUSD: 7_100_000_000,
+      note: 'JV 级初始股权合计约 $52B：SoftBank 约 $19B（40%）、OpenAI 约 $19B（40%）、Oracle 约 $7B、MGX 约 $7B；其余资金为 LP 出资 + 项目层面债务，未披露精确拆分。站点层面（Abilene 专属）：Crusoe/Blue Owl/Primary Digital JV 总额 $15B（一期股权 $3.4B + 二期约 $11.6B，2025-05），另由 JPMorgan 牵头银团提供 $7.1B 二期建设贷款（Newmark 安排，2025-05-22 新闻稿）。注意区分合资公司层面与站点层面两套口径。',
       sources: [
         { label: 'OpenAI 官方公告：Announcing The Stargate Project', url: 'https://openai.com/index/announcing-the-stargate-project/', date: '2025-01' },
         { label: 'Introl：Stargate JV 股权结构解析', url: 'https://introl.com/blog/stargate-project-ai-infrastructure-investment', date: '2025' },
+        { label: 'Newmark 新闻稿：$7.1B 建设贷款（Abilene JV 二期）', url: 'https://www.nmrk.com/insights/press-releases/newmark-facilitates-7-1-billion-construction-loan-to-develop-ai-data-center', date: '2025-05' },
+        { label: 'Savrn：North American Data Center Capital Atlas', url: 'https://savrn.com/data-center-capital-atlas', date: '2026-08-27' },
       ],
     },
     chips: '规划容纳 45 万+ NVIDIA GB200；2025 年中起运行早期训练负载',
@@ -112,11 +115,13 @@ export const projects: Project[] = [
       { date: '2025 年中', event: '首批建筑通电，运行 GB200 早期训练负载' },
       { date: '2026-03', event: '取消 Abilene 600 MW 扩建（融资未果），存量 1.2 GW 按计划推进' },
       { date: '2026 年中', event: '已投运约 0.59 GW；全美站点扩至 7 个、规划超 7 GW' },
+      { date: '2026-08', event: '报道：Meta 洽谈承接园区剩余容量（NVIDIA 已付 $1.5 亿定金锁定潜在租约）；Oracle 计划 2026 年发债+股权融资最高 $50B' },
     ],
     sentiment: [
       { date: '2025', tone: 'support', title: 'Abilene 地方政府提供税收减免，社区整体欢迎投资与就业' },
       { date: '2025–2026', tone: 'mixed', title: '当地对用水量与电价上涨存在担忧（德州干旱背景）' },
       { date: '2026', tone: 'mixed', title: '独立卫星追踪指出部分建筑进度落后于官宣口径' },
+      { date: '2026', tone: 'mixed', title: '冬季多日停电曾影响液冷设备，报道 OpenAI 与 Crusoe 关系趋紧、新增容量转向其他站点' },
     ],
     verification: 'verified',
     sources: [
@@ -125,6 +130,7 @@ export const projects: Project[] = [
       { label: 'Data Center Knowledge：FLOPS vs Megawatts 2026', url: 'https://www.datacenterknowledge.com/supercomputers/flops-vs-megawatts-who-s-winning-in-2026-supercomputing-', date: '2026-07' },
       { label: 'AI CapEx Tracker（Epoch AI 数据）', url: 'https://www.nextgig.rocks/dash/ai-tracker/', date: '2026' },
       { label: 'Sterling Charts：AI Data Center Buildout 2026', url: 'https://sterlingcharts.com/sectors/data-centers/buildout', date: '2026-07' },
+      { label: 'The Compute Wire：Stargate Abilene 融资与伙伴动态', url: 'https://thecomputewire.com/blog/stargate-in-abilene-openai-oracle-financing-the-largest-us-ai-data-center/', date: '2026-08-16' },
     ],
   },
   {
@@ -274,7 +280,7 @@ export const projects: Project[] = [
     financingTags: ['私募股权', '债务融资', '母公司注资'],
     financingDetail: '延续 xAI 股权+债务融资结构；2026 年 SpaceX 与 xAI 合并报道后资金安排口径待官方确认（单一信源）。',
     financingBreakdown: {
-      note: '无站点级公开拆分；资金来自 xAI 公司层面股权+债务轮次（见 Colossus 1 条目），2026 年并入 SpaceX 体系报道后口径待确认（单一信源，未录入数字）。',
+      note: '无站点级公开拆分；资金来自 xAI 公司层面股权+债务轮次（见 Colossus 1 条目），2026 年并入 SpaceX 体系报道后口径待确认（单一信源，未录入数字）。2026-08 报道 xAI 寻求约 $12B 债务融资支持扩建（DCD 口径，单一信源，未录入数字）。',
     },
     chips: 'H100/H200 + Blackwell GB200/GB300，NVIDIA Spectrum-X 网络',
     power: '现场燃气轮机自发电为主（绕开并网排队）',
@@ -288,6 +294,7 @@ export const projects: Project[] = [
     sentiment: [
       { date: '2025–2026', tone: 'oppose', title: '跨州空气质量争议延续，密西西比侧环评审查受关注' },
       { date: '2026', tone: 'support', title: '密西西比州政府提供激励并欢迎扩张' },
+      { date: '2026', tone: 'mixed', title: '报道 $80M 灰水处理厂项目暂停，环保议题持续' },
     ],
     verification: 'verified',
     sources: [
@@ -295,6 +302,7 @@ export const projects: Project[] = [
       { label: 'Data Center Knowledge：FLOPS vs Megawatts 2026', url: 'https://www.datacenterknowledge.com/supercomputers/flops-vs-megawatts-who-s-winning-in-2026-supercomputing-', date: '2026-07' },
       { label: 'AI Data Center Index：Under Construction 2026', url: 'https://aidatacenterindex.com/status/under-construction/', date: '2026-06' },
       { label: 'Sahm Capital：Anthropic 长约与 Neocloud 盘点', url: 'https://www.sahmcapital.com/news/content/anthropic-secures-riot-for-20-years-coreweaves-backlog-explodeswhich-neocloud-stocks-should-traders-watch-now-2026-08-13', date: '2026-08' },
+      { label: 'Savrn：North American Data Center Capital Atlas', url: 'https://savrn.com/data-center-capital-atlas', date: '2026-08-27' },
     ],
   },
   {
@@ -526,7 +534,7 @@ export const projects: Project[] = [
     lat: 36.3084,
     lng: -95.3169,
     operationalMW: 454,
-    capacityNote: '已投运约 454 MW；Google 在俄克拉荷马持续扩建（MidAmerica 工业园）。',
+    capacityNote: '已投运约 454 MW；Google 在俄克拉荷马持续扩建（MidAmerica 工业园）。Epoch 目录 2026-09 口径大幅上调：当前 763k H100 等效 / 368 MW（IT）/ $13.9B（原规划值转为当前值；与本行 454 MW 口径不同，并列注明）。',
     investmentNote: 'Google 2025 宣布美国 AI 数据中心投资 $75B（公司层面口径）。',
     financingTags: ['企业自有资金 (capex)'],
     financingDetail: 'Alphabet 资产负债表内资本开支。',
@@ -623,7 +631,7 @@ export const projects: Project[] = [
     lat: 31.855,
     lng: -106.64,
     plannedMW: 2200,
-    capacityNote: '一期 4 栋建筑、2.2 GW；2026-04 电力方案由燃气轮机改为 Bloom Energy 固体氧化物燃料电池微电网；首批供电预计 2026 年末。',
+    capacityNote: '一期 4 栋建筑、2.2 GW；2026-04 电力方案由燃气轮机改为 Bloom Energy 固体氧化物燃料电池微电网；2026-08 报道 Bloom 与 Oracle 签署主服务协议、燃料电池容量扩至最高 2.8 GW；首批供电预计 2026 年末。',
     investmentNote: '县级债券发行规模达 $165B 报道口径（含多期、含设备，地方 IDB 结构）；园区单体投资未单独披露（单一信源，谨慎引用）。',
     financingTags: ['工业发展债券 (IDB)', '开发商融资', '长期租约'],
     financingDetail: 'Doña Ana County 批准大规模工业收入债券（税收豁免结构）；STACK 承建，绑定 Oracle/OpenAI 长期租约。',
@@ -632,6 +640,7 @@ export const projects: Project[] = [
     timeline: [
       { date: '2025-09', event: 'OpenAI 官宣五个新 Stargate 站点之一' },
       { date: '2026-04', event: '供电方案改为 Bloom 燃料电池微电网' },
+      { date: '2026-08', event: '报道 Bloom × Oracle 主服务协议扩至最高 2.8 GW' },
       { date: '2026 年末（计划）', event: '首批建筑供电' },
     ],
     sentiment: [
@@ -641,6 +650,7 @@ export const projects: Project[] = [
     sources: [
       { label: 'ITK Research：US data centres 2026', url: 'https://itkservices3.com/background/data_centres_usa', date: '2026-05' },
       { label: 'OpenAI：Five new Stargate sites', url: 'https://openai.com/index/five-new-stargate-sites/', date: '2025-09' },
+      { label: 'Savrn：AI Data Center Natural Gas Turbines 2026 运营商简报', url: 'https://savrn.com/blog/ai-data-center-natural-gas-turbines', date: '2026-08-26' },
     ],
   },
   {
@@ -698,6 +708,7 @@ export const projects: Project[] = [
     timeline: [
       { date: '2025 末', event: '官宣 Port Washington 园区' },
       { date: '2026', event: '施工中，首批供电预计 2027' },
+      { date: '2026-08', event: '钢梁架设启动（OpenAI 高管对外口径，报道）' },
     ],
     sentiment: [
       { date: '2025–2026', tone: 'mixed', title: '湖畔选址引发环境与景观担忧；市议会看重税基' },
@@ -705,6 +716,7 @@ export const projects: Project[] = [
     verification: 'verified',
     sources: [
       { label: 'ITK Research：US data centres 2026', url: 'https://itkservices3.com/background/data_centres_usa', date: '2026-05' },
+      { label: 'The Compute Wire：Stargate Abilene 融资与伙伴动态', url: 'https://thecomputewire.com/blog/stargate-in-abilene-openai-oracle-financing-the-largest-us-ai-data-center/', date: '2026-08-16' },
     ],
   },
   {
@@ -793,7 +805,7 @@ export const projects: Project[] = [
     capacityNote: '县级许可与 2.7 GW 专用燃气电厂 2026-01 获批；首批建筑预计 2027。行业报道将 Google 指认为 2.7 GW "Project Tembo" 幕后客户（单一信源）。',
     investmentNote: '未披露。',
     financingTags: ['开发商融资', '私募股权'],
-    financingDetail: 'Crusoe 私有公司，股权（Founders Fund 等）+ 项目债务。',
+    financingDetail: 'Crusoe 私有公司，股权（Founders Fund 等）+ 项目债务；2026-07 报道寻求约 $3B 新一轮融资、估值约 $30B（Bloomberg/SiliconANGLE，单一信源）。',
     power: '2.7 GW 专用燃气电厂（自备）',
     grid: 'WECC（离网自备为主）',
     timeline: [
@@ -807,6 +819,7 @@ export const projects: Project[] = [
     sources: [
       { label: 'ITK Research：US data centres 2026', url: 'https://itkservices3.com/background/data_centres_usa', date: '2026-05' },
       { label: 'Data Center Frontier：AI Infrastructure Split Screen', url: 'https://www.datacenterfrontier.com/machine-learning/news/55391799/the-ai-infrastructure-split-screen', date: '2026-07' },
+      { label: 'SiliconANGLE：Crusoe 报道寻求约 $3B 融资', url: 'https://siliconangle.com/2026/07/03/ai-data-center-builder-crusoe-reportedly-raising-3b-30b-valuation/', date: '2026-07' },
     ],
   },
   {
@@ -825,16 +838,17 @@ export const projects: Project[] = [
     capacityNote: '270 英亩园区、1 GW；闭环非蒸发液冷 + 储能；计划 2026 Q3 开工。',
     investmentNote: '未披露。',
     financingTags: ['开发商融资'],
-    financingDetail: '平台分工模式：Lancium 供土地/并网/能源调度，Crusoe 建设运营。',
+    financingDetail: '平台分工模式：Lancium 供土地/并网/能源调度，Crusoe 建设运营；Lancium 持有 $6 亿债务额度（2025-10）支持园区开发，2026-08 与 NVIDIA 达成千兆瓦级 AI 工厂合作（含 NVIDIA 入股与 2027 IPO 筹划报道）。',
     power: '电网 + 储能（Lancium 能源调度）',
     grid: 'ERCOT',
-    timeline: [{ date: '2026-07', event: '官宣，计划 Q3 开工' }],
+    timeline: [{ date: '2026-07', event: '官宣，计划 Q3 开工' }, { date: '2026-08', event: 'NVIDIA × Lancium AI 工厂合作官宣（报道）' }],
     sentiment: [
       { date: '2026', tone: 'support', title: '当地体量小、反对声浪有限' },
     ],
     verification: 'verified',
     sources: [
       { label: 'Data Center Frontier：AI Infrastructure Split Screen', url: 'https://www.datacenterfrontier.com/machine-learning/news/55391799/the-ai-infrastructure-split-screen', date: '2026-07' },
+      { label: 'Unite.AI：Lancium × NVIDIA 千兆瓦级 AI 工厂合作', url: 'https://www.unite.ai/lancium-and-nvidia-partner-to-deploy-gigawatt-scale-ai-factories/', date: '2026-08-24' },
     ],
   },
   {
@@ -882,8 +896,8 @@ export const projects: Project[] = [
     capacityNote: '初始 $1.5B 投资；规划 813 台模块化燃气发电机组、现场 366 MW；远期 GW 级扩展选项。',
     investmentNote: '初始投资 $1.5B（Meta 官宣，2025-10）。',
     committedUSD: 1_500_000_000,
-    financingTags: ['企业自有资金 (capex)'],
-    financingDetail: 'Meta 资产负债表内资本开支。',
+    financingTags: ['企业自有资金 (capex)', '合资 SPV（报道）'],
+    financingDetail: 'Meta 资产负债表内资本开支；2026-08 报道 Meta 引入 BlackRock 支持的新合资载体参与本 1 GW 园区开发（表外化路径）。',
     power: '现场燃气发电（813 台模块机组 / 366 MW）',
     grid: 'WECC / El Paso Electric',
     timeline: [{ date: '2025-10', event: 'Meta 官宣 El Paso 园区（"Hello, El Paso!"）' }],
@@ -894,6 +908,7 @@ export const projects: Project[] = [
     sources: [
       { label: 'Meta 官方：Hello, El Paso!', url: 'https://datacenters.atmeta.com/2025/10/hello-el-paso/', date: '2025-10' },
       { label: 'ITK Research：US data centres 2026', url: 'https://itkservices3.com/background/data_centres_usa', date: '2026-05' },
+      { label: 'TMT Finance：2026 hyperscaler capex tops US$700bn', url: 'https://www.tmtfinance.com/intel/2026-hyperscaler-capex-tops-us700bn-analysis', date: '2026-08-18' },
     ],
   },
   {
@@ -1155,9 +1170,12 @@ const SRC_CNC: Source = { label: 'Capital & Compute：AI Data Center Stocks（Q2
 const SRC_SAHM: Source = { label: 'Sahm Capital：Anthropic 长约与 Neocloud 盘点', url: 'https://www.sahmcapital.com/news/content/anthropic-secures-riot-for-20-years-coreweaves-backlog-explodeswhich-neocloud-stocks-should-traders-watch-now-2026-08-13', date: '2026-08' };
 const SRC_CCIR: Source = { label: 'CCIR Compute Credit Tracker（as-filed 债务工具台账）', url: 'https://ccir.io/credit', date: '2026-08-11' };
 const SRC_GLXY: Source = { label: 'Galaxy 官方新闻稿：Helios 一期完成交付', url: 'https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus', date: '2026-08' };
+const SRC_SAVRN: Source = { label: 'Savrn：North American Data Center Capital Atlas', url: 'https://savrn.com/data-center-capital-atlas', date: '2026-08-27' };
+const SRC_SAVRN_DELAY: Source = { label: 'Savrn：Nationwide Data Center Delay Watchlist', url: 'https://savrn.com/data-center-delay-tracker', date: '2026-08-24' };
+const SRC_SEC_NBIS: Source = { label: 'SEC：Nebius Form 6-K（$5.0B 可转债定价）', url: 'https://www.sec.gov/Archives/edgar/data/0001513845/000110465926098924/tm2623617d1_6k.htm', date: '2026-08-20' };
 
 const CW_OWNER = 'CoreWeave（NASDAQ: CRWV）';
-const CW_FIN = 'CoreWeave「轻壳重芯」模式：机房租赁/合作开发，资本集中于 GPU，以 GPU 抵押债务+IPO 后股权融资；2026 Q2 公司层面：收入 $2.58B（+112%）、backlog 约 $104B、总债务约 $35.1B（追索 $31.4B + 无追索 $3.7B）、在运电力 1.5 GW / 签约 3.7 GW（2026-08-13 核对财报口径）。';
+const CW_FIN = 'CoreWeave「轻壳重芯」模式：机房租赁/合作开发，资本集中于 GPU，以 GPU 抵押债务+IPO 后股权融资；2026 Q2 公司层面：收入 $2.58B（+112%）、backlog 约 $104B、总债务约 $35.1B（追索 $31.4B + 无追索 $3.7B）、在运电力 1.5 GW / 签约 4.2 GW（2026-08 官网口径）。';
 
 projects.push(
   // ---------- CoreWeave 站点系（单一信源：USDataMap） ----------
@@ -1192,7 +1210,7 @@ projects.push(
   }),
   mk({
     id: 'cipher-barber-lake', name: 'Cipher Barber Lake', operator: 'Cipher Digital（NASDAQ: CIFR）', ultimateOwner: 'Cipher Digital；锚定租户 Fluidstack（Google 兜底）', phase: 2, statusLabel: '在建', city: 'Colorado City', county: 'Mitchell County', state: 'TX', lat: 32.4, lng: -100.86,
-    plannedMW: 300, investmentNote: 'Fluidstack 300 MW / 10 年租约（约 $3B）；Google 兜底约 $1.7B 义务；公司另发 $3.73B 高收益债（含 Black Pearl/AWS 项目，TCV 合计 $9.3B）。',
+    plannedMW: 300, investmentNote: 'Fluidstack 300 MW / 10 年租约（约 $3B）；Google 兜底约 $1.7B 义务；公司另发 $3.73B 高收益债（含 Black Pearl/AWS 项目，TCV 合计 $9.3B）。Epoch 目录 2026-09 新增收录（站点名 "Anthropic Barber Lake"）：规划 288k H100 等效 / 207 MW（IT，Epoch 推算口径，与租约 300 MW 并列）。',
     financingTags: ['长期租约', '战略方担保', '高收益债'], financingDetail: '矿场转 AI 托管，Google 兜底模式与 TeraWulf 相同。',
     financingBreakdown: {
       debtUSD: 3_730_000_000,
@@ -1243,16 +1261,16 @@ projects.push(
   }),
   mk({
     id: 'nebius-us', name: 'Nebius 美国站点群', operator: 'Nebius（NASDAQ: NBIS）', ultimateOwner: 'Nebius；锚定客户 Microsoft', phase: 3, statusLabel: '建设与爬坡中', city: 'Kansas City / Vineland', county: '多县', state: 'MO', lat: 39.1, lng: -94.58,
-    plannedMW: 300, investmentNote: '与 Microsoft 合同最高约 $19B（2025）；自建+租赁混合扩张。',
+    plannedMW: 300, investmentNote: '与 Microsoft 合同最高约 $19B（2025）；2026 年与 Meta 签署 $3B + $27B 两期算力协议（报道）；自建+租赁混合扩张。',
     financingTags: ['上市公司股权', '长期云合同', '债务融资'], financingDetail: 'Yandex 资产分拆而来的 GPU 云；以 Microsoft 合同锚定融资。',
     financingBreakdown: {
-      note: '结构：上市公司股权增发/私募配售 + 可转债 + Microsoft 合同支持；美国站点群未披露站点级债股拆分。可转债存量四期（CCIR as-filed，2026-08-11）：2030/2032 各 $1,581M、2031 $2,588M、2033 $1,750M。2026 Q2 收入 $582.3M（+454%）、半年 capex $8.13B（+671%）。',
-      sources: [SRC_CCIR, SRC_CNC],
+      note: '结构：上市公司股权增发/私募配售 + 可转债 + Microsoft 合同支持；美国站点群未披露站点级债股拆分。可转债存量四期（CCIR as-filed，2026-08-11）：2030/2032 各 $1,581M、2031 $2,588M、2033 $1,750M；2026-08-20 新增定价 $5.0B 可转债（SEC Form 6-K）。2026 Q2 收入 $582.3M（+454%）、半年 capex $8.13B（+671%）。',
+      sources: [SRC_CCIR, SRC_CNC, SRC_SEC_NBIS],
     },
     power: '电网', grid: 'SPP / PJM', verification: 'verified',
     timeline: [{ date: '2025', event: '签署 Microsoft 大额合同' }, { date: '2026', event: '美国站点爬坡' }],
     sentiment: [],
-    sources: [SRC_LGB, SRC_FTW, SRC_CNC],
+    sources: [SRC_LGB, SRC_FTW, SRC_CNC, SRC_SAVRN],
   }),
 
   // ---------- 超大规模运营商既有园区（ITK 口径） ----------
@@ -1265,11 +1283,11 @@ projects.push(
   // ---------- 已官宣新项目（2026-03 地图口径） ----------
   mk({ id: 'google-indiana', name: 'Google Fort Wayne', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 2, statusLabel: '在建', city: 'Fort Wayne', county: 'Allen County', state: 'IN', lat: 41.08, lng: -85.14, investmentNote: '约 $2B（官宣口径）。', committedUSD: 2_000_000_000, financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'PJM / I&M', verification: 'single-source', sentiment: [], sources: [SRC_SCM] }),
   mk({ id: 'google-nebraska', name: 'Google Papillion（"Agate"）', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 2, statusLabel: '在建', city: 'Papillion', county: 'Sarpy County', state: 'NE', lat: 41.15, lng: -96.04, investmentNote: '约 $6 亿（官宣口径）。', committedUSD: 600_000_000, financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'SPP / OPPD', verification: 'single-source', sentiment: [], sources: [SRC_SCM] }),
-  mk({ id: 'google-pine-island', name: 'Google Pine Island', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 0, statusLabel: '已官宣', city: 'Pine Island', county: 'Olmsted County', state: 'MN', lat: 44.2, lng: -92.65, investmentNote: '$1B+（官宣口径）。', committedUSD: 1_000_000_000, financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'MISO / Xcel', verification: 'single-source', sentiment: [], sources: [SRC_SCM] }),
+  mk({ id: 'google-pine-island', name: 'Google Pine Island', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 0, statusLabel: '已官宣，环境诉讼暂停开工', city: 'Pine Island', county: 'Olmsted County', state: 'MN', lat: 44.2, lng: -92.65, investmentNote: '$1B+（官宣口径）。', committedUSD: 1_000_000_000, financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'MISO / Xcel', verification: 'single-source', timeline: [{ date: '2026-08', event: '法院签发临时限制令（TRO）暂停施工，待 MCEA 环境诉讼审理（原拟 2026-07 开工）' }], sentiment: [{ date: '2026-08', tone: 'oppose', title: 'MCEA 环境诉讼获 TRO，建设暂停（Savrn 延期台账）' }], sources: [SRC_SCM, SRC_SAVRN_DELAY] }),
   mk({ id: 'google-texas-panhandle', name: 'Google 德州三站点', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 0, statusLabel: '已官宣', city: 'Wilbarger / Armstrong / Haskell 县', county: '多县', state: 'TX', lat: 34.0, lng: -99.7, investmentNote: '计入 Google 德州 $40B 投资框架（官宣口径）。', financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'ERCOT', verification: 'single-source', sentiment: [], sources: [SRC_SCM] }),
   mk({ id: 'cologix-johnstown', name: 'Cologix Johnstown', operator: 'Cologix', ultimateOwner: 'Cologix', phase: 2, statusLabel: '在建', city: 'Johnstown', county: 'Licking County', state: 'OH', lat: 40.15, lng: -82.68, investmentNote: '约 $7B（官宣口径）。', committedUSD: 7_000_000_000, financingTags: ['开发商融资'], financingDetail: '托管开发商滚动融资。', grid: 'PJM / AEP Ohio', verification: 'single-source', sentiment: [], sources: [SRC_SCM] }),
   mk({ id: 'aws-northern-indiana', name: 'AWS 北印第安纳扩建', operator: 'AWS（自建自营）', ultimateOwner: 'Amazon', phase: 0, statusLabel: '已官宣', city: 'Northern Indiana', county: '多县', state: 'IN', lat: 41.7, lng: -86.25, investmentNote: '$15B（官宣口径，多年期扩建）。', committedUSD: 15_000_000_000, financingTags: ['企业自有资金 (capex)'], financingDetail: 'Amazon 资产负债表内资本开支。', grid: 'PJM / I&M·NIPSCO', verification: 'single-source', sentiment: [], sources: [SRC_SCM] }),
-  mk({ id: 'google-bristow', name: 'Google Bristow', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 4, statusLabel: '已投运', city: 'Bristow', county: 'Prince William County', state: 'VA', lat: 38.72, lng: -77.54, operationalMW: 280, capacityNote: 'Epoch AI 目录收录：算力约 284k H100 等效（2026-08 采集），对应估算容量约 280 MW 级（推算值）。', investmentNote: '未单独披露（计入 Alphabet capex）。', financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'PJM / Dominion', sentiment: [{ date: '2025–2026', tone: 'mixed', title: 'Prince William 县数据中心密集，县级审查趋严' }], sources: [SRC_EPOCH] }),
+  mk({ id: 'google-bristow', name: 'Google Bristow', operator: 'Google（自建自营）', ultimateOwner: 'Alphabet', phase: 4, statusLabel: '已投运', city: 'Bristow', county: 'Prince William County', state: 'VA', lat: 38.72, lng: -77.54, operationalMW: 238, capacityNote: 'Epoch AI 目录收录：算力约 239k H100 等效（2026-09 采集，较 8 月 284k 下调），对应容量约 238 MW（IT）。', investmentNote: '未单独披露（计入 Alphabet capex）。', financingTags: ['企业自有资金 (capex)'], financingDetail: 'Alphabet 资产负债表内资本开支。', grid: 'PJM / Dominion', sentiment: [{ date: '2025–2026', tone: 'mixed', title: 'Prince William 县数据中心密集，县级审查趋严' }], sources: [SRC_EPOCH] }),
 );
 
 // ============================================================
@@ -1309,7 +1327,7 @@ projects.push(
   mk({ id: 'msft-sat40', name: 'Microsoft SAT40（San Antonio）', operator: 'Microsoft（自建自营）', ultimateOwner: 'Microsoft', phase: 4, statusLabel: '已投运', city: 'San Antonio', county: 'Bexar County', state: 'TX', lat: 29.5, lng: -98.55, operationalMW: 75, capacityNote: 'Epoch 目录：当前 65k H100 等效 / 75 MW（IT）。', investmentNote: 'Epoch 模型估算：当前 $2.8B（推算值）。', financingTags: ['企业自有资金 (capex)'], financingDetail: 'Microsoft 资产负债表内资本开支（100% 自有资金）。', grid: 'ERCOT / CPS Energy', verification: 'estimated', sentiment: [], sources: [SRC_EPOCH] }),
   mk({ id: 'msft-sat14', name: 'Microsoft SAT14（San Antonio）', operator: 'Microsoft（自建自营）', ultimateOwner: 'Microsoft', phase: 4, statusLabel: '已投运', city: 'San Antonio', county: 'Bexar County', state: 'TX', lat: 29.35, lng: -98.45, operationalMW: 47, capacityNote: 'Epoch 目录：当前 45k H100 等效 / 47 MW（IT）。', investmentNote: 'Epoch 模型估算：当前 $1.8B（推算值）。', financingTags: ['企业自有资金 (capex)'], financingDetail: 'Microsoft 资产负债表内资本开支（100% 自有资金）。', grid: 'ERCOT / CPS Energy', verification: 'estimated', sentiment: [], sources: [SRC_EPOCH] }),
   // ---------- Stargate / Crusoe ----------
-  mk({ id: 'stargate-lordstown', name: 'Stargate Lordstown（SoftBank 站点）', operator: 'SoftBank 体系（富士康旧厂改造报道）', ultimateOwner: 'Stargate 体系：SoftBank / OpenAI', phase: 2, statusLabel: '在建', city: 'Lordstown', county: 'Trumbull County', state: 'OH', lat: 41.17, lng: -80.86, capacityNote: 'Epoch 目录收录（Lordstown, OH）；算力/功率规划未给出数值。', investmentNote: '未单独披露（Epoch 未给出成本估算）。', financingTags: ['合资股权 (JV)', '母公司注资'], financingDetail: 'SoftBank 主导的 Stargate 站点。', financingBreakdown: { note: '站点级拆分未披露；股权结构参照 Stargate JV 层面（SoftBank / OpenAI 各 40%，Oracle / MGX 各 $7B，见 Abilene 条目）。' }, grid: 'PJM / FirstEnergy', verification: 'estimated', sentiment: [{ date: '2025–2026', tone: 'support', title: 'Lordstown 在通用汽车撤厂后欢迎再工业化投资' }], sources: [SRC_EPOCH] }),
+  mk({ id: 'stargate-lordstown', name: 'Stargate Lordstown（SoftBank 站点）', operator: 'SoftBank 体系（富士康旧厂改造报道）', ultimateOwner: 'Stargate 体系：SoftBank / OpenAI', phase: 2, statusLabel: '在建', city: 'Lordstown', county: 'Trumbull County', state: 'OH', lat: 41.17, lng: -80.86, capacityNote: 'Epoch 目录收录（Lordstown, OH）；2026-09 起 Epoch 给出规划口径：545k H100 等效 / 214 MW（IT）。', investmentNote: 'Epoch 模型估算：规划 $8.1B（推算值，2026-09 新增）。', financingTags: ['合资股权 (JV)', '母公司注资'], financingDetail: 'SoftBank 主导的 Stargate 站点。', financingBreakdown: { note: '站点级拆分未披露；股权结构参照 Stargate JV 层面（SoftBank / OpenAI 各 40%，Oracle / MGX 各 $7B，见 Abilene 条目）。' }, grid: 'PJM / FirstEnergy', verification: 'estimated', sentiment: [{ date: '2025–2026', tone: 'support', title: 'Lordstown 在通用汽车撤厂后欢迎再工业化投资' }], sources: [SRC_EPOCH] }),
   mk({ id: 'crusoe-abilene-msft', name: 'Crusoe Abilene 扩建（Microsoft）', operator: 'Crusoe（建设）', ultimateOwner: 'Microsoft（Epoch 口径：owner/users 均为 Microsoft）', phase: 2, statusLabel: '在建', city: 'Abilene', county: 'Taylor County', state: 'TX', lat: 32.5, lng: -99.8, capacityNote: 'Epoch 目录：规划 1708k H100 等效 / 672 MW（IT）。与 Stargate Abilene 园区相邻但 Epoch 单列。', investmentNote: 'Epoch 模型估算：规划 $25.5B（推算值）。', financingTags: ['开发商股权', '长期租约'], financingDetail: 'Crusoe 开发、Microsoft 锚定使用。', financingBreakdown: { note: '站点级债股拆分未披露；Crusoe 历史融资含股权轮与项目层面债务（如 Blue Owl 参与的 Abilene 首期融资报道），未获可核实的精确数字，不编造比例。' }, grid: 'ERCOT', verification: 'estimated', sentiment: [], sources: [SRC_EPOCH] }),
   // ---------- 第三方开发商 / 托管 ----------
   mk({ id: 'qts-cedar-rapids', name: 'QTS Cedar Rapids', operator: 'QTS Data Centers', ultimateOwner: 'QTS（Blackstone 旗下）', phase: 2, statusLabel: '在建', city: 'Cedar Rapids', county: 'Linn County', state: 'IA', lat: 41.98, lng: -91.67, plannedMW: 1133, capacityNote: 'Epoch 目录：规划 3669k H100 等效 / 1133 MW（IT），为 Epoch 追踪的最大第三方规划站点之一。', investmentNote: 'Epoch 模型估算：规划 $42.9B（推算值）。', financingTags: ['私募基金持有', '开发商融资'], financingDetail: 'Blackstone 体系滚动开发。', financingBreakdown: { note: '站点级债股拆分未披露；背景：Blackstone 2021 年以约 $10B 收购 QTS（历史交易口径），后续以 Blackstone 基金股权 + QTS 层面债务滚动开发。' }, grid: 'MISO / Alliant', verification: 'estimated', sentiment: [], sources: [SRC_EPOCH] }),
@@ -1354,10 +1372,21 @@ projects.push(
   }),
 );
 
+// ============================================================
+// 批量补录（2026-09-01）：Epoch 目录新增收录站点 + 本月新项目/取消案例
+// ============================================================
+projects.push(
+  mk({ id: 'aws-new-albany', name: 'AWS New Albany', operator: 'AWS（自建自营）', ultimateOwner: 'Amazon；用户 Anthropic（Epoch 口径）', phase: 3, statusLabel: '投运并扩建中', city: 'New Albany', county: 'Licking County', state: 'OH', lat: 40.078, lng: -82.816, operationalMW: 213, plannedMW: 338, capacityNote: 'Epoch 目录（2026-09 新增收录）：当前 201k H100 等效 / 213 MW（IT），规划 351k / 338 MW。与 Meta Prometheus、Google New Albany 同城集群。', investmentNote: 'Epoch 模型估算：当前 $8.1B，规划 $12.8B（推算值）。', financingTags: ['企业自有资金 (capex)'], financingDetail: 'Amazon 资产负债表内资本开支（100% 自有资金）。', grid: 'PJM / AEP Ohio', verification: 'estimated', sentiment: [{ date: '2025–2026', tone: 'mixed', title: '俄亥俄数据中心集群带来的电价议题持续发酵' }], sources: [SRC_EPOCH] }),
+  mk({ id: 'meta-lebanon-in', name: 'Meta Lebanon', operator: 'Meta（自建自营）', ultimateOwner: 'Meta Platforms', phase: 2, statusLabel: '在建', city: 'Lebanon', county: 'Boone County', state: 'IN', lat: 40.05, lng: -86.47, plannedMW: 1000, capacityNote: '约 1 GW AI 园区（2026-08 行业盘点口径），施工高峰期约 4,000 名建筑工人。', investmentNote: '报道投资约 $10B（行业盘点口径，未见公司单独披露）。', committedUSD: 10_000_000_000, financingTags: ['企业自有资金 (capex)'], financingDetail: 'Meta 资产负债表内资本开支。', grid: 'PJM / Duke Energy', verification: 'verified', timeline: [{ date: '2026-08', event: '行业盘点披露 1 GW / 约 $10B 在建园区' }], sentiment: [], sources: [{ label: 'EdgeUno：The Americas Data Center Boom', url: 'https://edgeuno.com/americas-data-center-boom-ai-infrastructure-2026/', date: '2026-08-26' }, { label: 'iRecruit：Hyperscale Data Center News 2026', url: 'https://www.irecruit.co/insights/hyperscale-data-center-news-2026', date: '2026-08-16' }] }),
+  mk({ id: 'applied-digital-polaris-forge-2', name: 'Applied Digital Polaris Forge 2', operator: 'Applied Digital（NASDAQ: APLD）', ultimateOwner: 'Applied Digital；锚定租户为未具名投资级超大规模厂商', phase: 2, statusLabel: '在建', city: 'Harwood', county: 'Cass County', state: 'ND', lat: 46.98, lng: -96.88, plannedMW: 200, capacityNote: '初期 200 MW，2025-08-18 破土；首批预计 2026 H2、2027 年初满配。', investmentNote: '与未具名投资级超大规模厂商签署 $5B AI 工厂租约（2025-10）。', committedUSD: 5_000_000_000, financingTags: ['长期租约', '项目债务'], financingDetail: '租约现金流支持项目融资（同 Polaris Forge 1 模式）。', grid: 'MISO / Cass County Electric', verification: 'single-source', timeline: [{ date: '2025-08', event: '破土动工' }, { date: '2025-10', event: '签署 $5B 超大规模厂商租约' }], sentiment: [{ date: '2025–2026', tone: 'support', title: '北达科他州将 AI 基建列为招商重点' }], sources: [SRC_SAVRN] }),
+  mk({ id: 'stratos-box-elder', name: 'Stratos Project Area', operator: 'Stratos（项目方）', ultimateOwner: 'Stratos Project Area（多站点战略）', phase: 0, statusLabel: '已官宣', city: 'Box Elder County', county: 'Box Elder County', state: 'UT', lat: 41.63, lng: -112.7, plannedMW: 3000, capacityNote: '占地约 4 万英亩，一期承诺 3 GW（超大规模 AI + 云 + 自备能源）；远期多站点最高 9 GW（官方项目材料口径）。', investmentNote: '未披露。', financingTags: ['开发商融资'], financingDetail: '园区+自备发电一体化开发模式；融资结构未披露。', power: '自备能源 + 电网', grid: 'WECC / Rocky Mountain Power 区域', verification: 'single-source', timeline: [{ date: '2026-08', event: '项目材料披露：一期 3 GW、远期最高 9 GW' }], sentiment: [], sources: [{ label: 'IntraLAN：RAM Crisis 报道（引述 Stratos 项目材料）', url: 'https://www.intralan.co.uk/ram-crisis-ai-memory-prices/', date: '2026-08-19' }] }),
+  mk({ id: 'project-tango', name: 'Project Tango（已取消案例）', operator: '未披露（开发商代号）', ultimateOwner: '未披露', phase: 0, statusLabel: '县委员会否决，项目取消', city: 'Arden（Loxahatchee 区域）', county: 'Palm Beach County', state: 'FL', lat: 26.65, lng: -80.27, plannedMW: 0, capacityNote: 'Palm Beach 县委员会 5-1 否决（12 小时以上听证后）；社区反对 + 用水争议 + 区划否决（Savrn 延期台账）。', investmentNote: '未披露，未落地。', financingTags: ['（未落地）'], financingDetail: '因地方否决终止，未进入融资阶段；佛罗里达大型园区社区反对的典型案例。', power: '—', grid: 'SERC / FPL', verification: 'single-source', timeline: [{ date: '2026-08', event: '县委员会 5-1 否决，项目取消' }], sentiment: [{ date: '2026', tone: 'oppose', title: '社区长期反对（用水与区划议题），最终以县委员会否决告终' }], sources: [SRC_SAVRN_DELAY] }),
+);
+
 // Epoch AI Frontier Data Centers 目录口径：各站点算力（千块 H100 等效，k H100-eq）
-// 来源：https://epoch.ai/data/ai-data-centers/directory （采集日期 2026-08-17）
+// 来源：https://epoch.ai/data/ai-data-centers/directory （采集日期 2026-09-01）
 // 仅收录本库中被 Epoch 目录覆盖的站点；未覆盖的站点不显示该字段。
-// ---------- Epoch AI 算力（k H100 当量，2026-08-17 采集自 directory 内嵌数据） ----------
+// ---------- Epoch AI 算力（k H100 当量，2026-09-01 采集自 directory 内嵌数据） ----------
 export const COMPUTE_H100EQ_K: Record<string, number> = {
   'xai-colossus-2': 1112,
   'msft-fairwater-atlanta': 769,
@@ -1370,7 +1399,7 @@ export const COMPUTE_H100EQ_K: Record<string, number> = {
   'google-new-albany': 616, // 2026-08-17：原规划值转为当前值（原 352）
   'google-council-bluffs': 289, // 2026-08-17：Epoch 模型下调（原 339）
   'google-lincoln': 288,
-  'google-bristow': 284,
+  'google-bristow': 239,   // 2026-09-01：Epoch 模型下调（原 284）
   'xai-colossus-1': 276,
   'cw-denton': 253,
   'galaxy-helios': 160,
@@ -1378,7 +1407,7 @@ export const COMPUTE_H100EQ_K: Record<string, number> = {
   'core-scientific-network': 79,   // Epoch 口径仅含 Marble NC 站点
   'terawulf-lake-mariner': 59,
   'nebius-us': 57,                 // Epoch 口径仅含 Vineland NJ（Microsoft-Nebius）站点
-  'google-pryor': 26,
+  'google-pryor': 763,      // 2026-09-01：Epoch 将原规划值转为当前值（原 26）
   // 2026-08-11 补录（Epoch 目录）
   'google-omaha': 268,
   'google-kc-east': 245,
@@ -1415,9 +1444,11 @@ export const COMPUTE_H100EQ_K: Record<string, number> = {
   'meta-huntsville': 166,
   'meta-qts-hillsboro-2': 123,
   'aws-pennsylvania': 81,    // Epoch 站点 AWS Berwick
+  // 2026-09-01 补录（Epoch 目录新增收录）
+  'aws-new-albany': 201,
 };
 
-// ---------- Epoch AI 站点明细（IT 功率 / 成本估算 / 设施级冷却 / 芯片，2026-08-17 采集） ----------
+// ---------- Epoch AI 站点明细（IT 功率 / 成本估算 / 设施级冷却 / 芯片，2026-09-01 采集） ----------
 export interface EpochDetail {
   slug: string;            // Epoch 站点页 slug
   itMW?: number;           // 当前 IT 功率（MW）
@@ -1443,18 +1474,18 @@ export const EPOCH_DETAIL: Record<string, EpochDetail> = {
   'stargate-saline': { slug: 'openai-stargate-michigan', projH100K: 2880, projMW: 988, projCostB: 37.4 },
   'stargate-port-washington': { slug: 'openai-stargate-wisconsin', projH100K: 2628, projMW: 902, projCostB: 34.2 },
   'stargate-milam': { slug: 'openai-stargate-milam', projH100K: 2496, projMW: 857, projCostB: 32.5 },
-  'google-indiana': { slug: 'google-fort-wayne', projH100K: 4704, projMW: 863, projCostB: 32.7 },
+  'google-indiana': { slug: 'google-fort-wayne', projH100K: 3607, projMW: 863, projCostB: 32.7, note: '2026-09：Epoch 规划算力由 4704k 下调至 3607k（功率/成本不变）。' },
   'google-columbus': { slug: 'google-columbus', itMW: 303, costB: 11.5, projH100K: 707, projMW: 386, projCostB: 14.6, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p / v6e / v7' },
   'google-new-albany': { slug: 'google-new-albany', itMW: 453, costB: 17.2, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p / v6e / v7', note: '2026-08：Epoch 将原规划值（616k/453MW/$17.2B）转为当前值，暂无新的远期条目。' },
   'google-council-bluffs': { slug: 'google-council-bluffs-east', itMW: 237, costB: 9.0, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p / v6e / v7' },
   'google-lincoln': { slug: 'google-lincoln', itMW: 141, costB: 5.3, projH100K: 869, projMW: 283, projCostB: 10.7, cooling: '蒸发式冷却塔', chips: '未披露' },
-  'google-bristow': { slug: 'google-bristow', itMW: 279, costB: 10.6, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p / v6e / v7' },
-  'google-pryor': { slug: 'google-pryor-north', itMW: 53, costB: 2.0, projH100K: 763, projMW: 368, projCostB: 13.9, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p' },
+  'google-bristow': { slug: 'google-bristow', itMW: 238, costB: 9.0, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p / v6e / v7' },
+  'google-pryor': { slug: 'google-pryor-north', itMW: 368, costB: 13.9, cooling: '蒸发式冷却塔', chips: 'Google TPU v5e / v5p', note: '2026-09：Epoch 将原规划值（763k/368MW/$13.9B）转为当前值，暂无新的远期条目。' },
   'qts-richmond': { slug: 'qts-richmond-1', itMW: 562, costB: 21.3, cooling: '未逐栋采集', note: 'Epoch 将 Richmond 拆为 3 个站点：R1 243k/238MW/$9.0B、R2 183k/180MW/$6.8B、R3 175k/144MW/$5.5B（R3 规划 291k/240MW/$9.1B）；此处 itMW/costB 为三站合计。' },
   'galaxy-helios': { slug: 'coreweave-helios', itMW: 132, costB: 5.0, projH100K: 638, projMW: 528, projCostB: 20.0, cooling: '风冷冷水机组', chips: 'NVIDIA B200' },
   'coreweave-polaris-forge-1': { slug: 'coreweave-ellendale-nd', itMW: 68, costB: 2.6, projH100K: 505, projMW: 400, projCostB: 15.2, cooling: '风冷冷水机组', chips: 'NVIDIA B200' },
-  'terawulf-lake-mariner': { slug: 'anthropic-lake-mariner', itMW: 42, costB: 1.6, projH100K: 527, projMW: 378, projCostB: 14.3, cooling: '干式冷却器', chips: 'Google TPU v7（Epoch 估算）' },
-  'cw-denton': { slug: 'coreweave-denton-tx', itMW: 262, costB: 9.9 },
+  'terawulf-lake-mariner': { slug: 'anthropic-lake-mariner', itMW: 42, costB: 1.6, projH100K: 527, projMW: 378, projCostB: 14.3, cooling: '干式冷却器', chips: 'Google TPU v7（Epoch 估算）', note: '2026-09：Epoch 同址新增 "Core42 Lake Mariner" 条目（71k H100 等效 / 58 MW / $2.2B，G42 租户集群），与本条目并列。' },
+  'cw-denton': { slug: 'coreweave-denton-tx', itMW: 262, costB: 9.9, projH100K: 271, projMW: 282, projCostB: 10.7 },
   'core-scientific-network': { slug: 'coreweave-marble-nc', itMW: 65, costB: 2.5, note: 'Epoch 口径仅含 Marble NC 站点；Core Scientific 全网 >590 MW 分布于多县。' },
   'nebius-us': { slug: 'microsoft-nebius-new-jersey', itMW: 50, costB: 1.9, note: 'Epoch 口径仅含 Vineland NJ 站点。' },
   // 2026-08-11 补录
@@ -1469,7 +1500,7 @@ export const EPOCH_DETAIL: Record<string, EpochDetail> = {
   'msft-osmium': { slug: 'microsoft-project-osmium', itMW: 190, costB: 7.2 },
   'msft-sat40': { slug: 'microsoft-sat40', itMW: 75, costB: 2.8 },
   'msft-sat14': { slug: 'microsoft-sat14', itMW: 47, costB: 1.8 },
-  'stargate-lordstown': { slug: 'openai-stargate-lordstown' },
+  'stargate-lordstown': { slug: 'openai-stargate-lordstown', projH100K: 545, projMW: 214, projCostB: 8.1, note: '2026-09：Epoch 新增规划口径（此前无数值）。' },
   'crusoe-abilene-msft': { slug: 'crusoe-abilene-expansion', projH100K: 1708, projMW: 672, projCostB: 25.5 },
   'stack-nva02': { slug: 'stack-infrastructure-nva02', itMW: 85, costB: 3.2, projH100K: 251, projMW: 348, projCostB: 13.2 },
   'stream-phoenix': { slug: 'stream-phoenix', itMW: 64, costB: 2.4, projH100K: 160, projMW: 220, projCostB: 8.3 },
@@ -1502,6 +1533,9 @@ export const EPOCH_DETAIL: Record<string, EpochDetail> = {
   'meta-huntsville': { slug: 'meta-huntsville', itMW: 146, costB: 5.5 },
   'meta-qts-hillsboro-2': { slug: 'meta-qts-hillsboro-2', itMW: 180, costB: 6.8 },
   'qts-eagle-mountain': { slug: 'qts-eagle-mountain', projH100K: 347, projMW: 304, projCostB: 11.5 },
+  // 2026-09-01 补录（Epoch 目录新增收录）
+  'aws-new-albany': { slug: 'aws-new-albany', itMW: 213, costB: 8.1, projH100K: 351, projMW: 338, projCostB: 12.8 },
+  'cipher-barber-lake': { slug: 'anthropic-barber-lake', projH100K: 288, projMW: 207, projCostB: 7.8, note: 'Epoch 站点名 "Anthropic Barber Lake"（2026-09 新增收录，owner=Cipher Mining）。' },
 };
 export const EPOCH_SITE_URL = (slug: string) => `https://epoch.ai/data/ai-data-centers/directory/${slug}`;
 
@@ -1509,19 +1543,22 @@ export const EPOCH_DIRECTORY_URL = 'https://epoch.ai/data/ai-data-centers/direct
 
 // ---------- 总括数据 ----------
 export const overview = {
-  asOf: '2026-08-17',
+  asOf: '2026-09-01',
   // 公司层面已官宣的美国 AI 数据中心投资承诺（口径：公司公告，含多年期）
   corporateCommitments: [
     { company: 'Stargate 合资 (OpenAI/SoftBank/Oracle/MGX)', amount: 500, note: '4 年最高 $500B / 10 GW，已承诺超 $400B', url: 'https://openai.com/index/announcing-the-stargate-project/' },
     { company: 'Amazon', amount: 100, note: 'AWS 美国多州多年期 $100B 承诺' },
     { company: 'Microsoft', amount: 80, note: 'FY2025 AI 数据中心投资约 $80B；FY2026（至 2026-06）固定资产新增约 $116B（财报口径，口径更宽）', url: 'https://capitalandcompute.net/blog/ai-data-center-stocks/' },
-    { company: 'Google', amount: 75, note: '美国 AI 数据中心扩建 $75B；2026 H1 capex $80.6B，Q2 净增发 $49.6B + $40B ATM + $20.3B 高级债支持 AI 基建', url: 'https://capitalandcompute.net/blog/ai-data-center-stocks/' },
-    { company: 'Meta', amount: 65, note: '含路易斯安那 2GW+ 园区；2026 capex 指引收窄至 $130–145B（2026 Q2 财报）', url: 'https://capitalandcompute.net/blog/ai-data-center-stocks/' },
-    { company: 'Oracle', amount: 40, note: '美国云区域扩建 $40B' },
+    { company: 'Google', amount: 75, note: '美国 AI 数据中心扩建 $75B；2026-06 起 $80B 股权融资组合（$30B 承销增发+强制可转债 / $40B ATM / $10B 伯克希尔私募配售），债务余额一年内由约 $16B 升至约 $100B', url: 'https://www.tmtfinance.com/intel/2026-hyperscaler-capex-tops-us700bn-analysis' },
+    { company: 'Meta', amount: 65, note: '含路易斯安那 2GW+ 园区；2026 capex 指引收窄至 $130–145B（Q2 财报）；Q2 新增债务 $24.9B 并暂停回购，转向合资表外融资（El Paso 1 GW BlackRock 合资报道）', url: 'https://www.tmtfinance.com/intel/2026-hyperscaler-capex-tops-us700bn-analysis' },
+    { company: 'Oracle', amount: 40, note: '美国云区域扩建 $40B；报道 2026 年计划发债+股权融资最高 $50B；未来租约义务攀升至 $261B（2026-08-31 口径）', url: 'https://www.idcnova.com/news/Microsoft-and-Meta-Add-50-Billion-to-Future-Data-Center-Lease-Commitments-5272' },
   ],
   industryContext: [
     '在建 AI 数据中心（全美追踪口径）：71 处、合计 36.6 GW（AI Data Center Index, 2026-06）',
     '报道显示 2026 年规划容量中 30–50% 可能延至 2027–2028（并网排队 5–7 年、许可与施工瓶颈）；SemiAnalysis 认为头部自建项目管线总体稳定',
     '按期推进的项目普遍采用现场发电（燃气轮机/燃料电池）绕开并网排队',
+    '社区反对成为实质摩擦点：Data Center Watch 估算两年内约 $18B 项目被否决、$46B 延期；2026-08 全美多地出现暂停令/禁令动议（AI GridWatch 追踪）',
+    '未来租约承诺（表外义务）快速攀升：微软约 $155B、Meta 约 $104B、Oracle 约 $261B（IDC Nova 2026-08-31）',
+    '德州要求 ERCOT 并网申请前先审计（申请超 474 GW、约 90% 为数据中心）；宾州提高并网/许可/地方审批门槛（2026-08）',
   ],
 };
